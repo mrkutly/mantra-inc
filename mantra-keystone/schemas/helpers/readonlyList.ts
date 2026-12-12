@@ -1,6 +1,6 @@
 import { list } from '@keystone-6/core';
 
-const isLoggedIn = ({ session }: { session: any }) => !!session?.data;
+const isLoggedIn = ({ session }: { session?: any }) => !!session?.data;
 
 type First<T extends unknown[]> = T extends [infer U, ...any] ? U : T
 
