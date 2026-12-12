@@ -1,14 +1,13 @@
-import { BaseKeystoneTypeInfo, DatabaseConfig } from "@keystone-6/core/types";
+import type { KeystoneConfig } from "@keystone-6/core/types";
 import { Envar } from "../environment";
 import { seedDb } from "../seeds";
 import { Env } from "../types";
 
-export const DBConfig: Record<Env, DatabaseConfig<BaseKeystoneTypeInfo>> = {
+export const DBConfig: Record<Env, KeystoneConfig["db"]> = {
   development: {
     provider: 'postgresql' as const,
     url: 'postgres://postgres:postgres@localhost:5432/mantra',
     enableLogging: true,
-    useMigrations: true,
     onConnect: seedDb,
     idField: { kind: 'uuid' as const },
   },
@@ -16,7 +15,6 @@ export const DBConfig: Record<Env, DatabaseConfig<BaseKeystoneTypeInfo>> = {
     provider: 'postgresql' as const,
     url: Envar.databaseUrl!,
     enableLogging: true,
-    useMigrations: true,
     onConnect: seedDb,
     idField: { kind: 'uuid' as const },
   },
