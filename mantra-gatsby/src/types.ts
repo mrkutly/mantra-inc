@@ -22,6 +22,8 @@ export interface CalendarNode {
 }
 
 export interface Concert {
+	group: Lowercase<Group> | null
+	id: string
 	dateFrom: string
 	dateTo: string
 	location: {
