@@ -33,7 +33,14 @@ export const CALENDAR_QUERY = graphql`
 			mantra: concerts(where: { group: { equals: "mantra" } }) {
 				...Schedule
 			}
-			mantraYouth: concerts(where: { group: { equals: "mantrayouth" } }) {
+			mantraYouth: concerts(
+				where: {
+					OR: [
+						{ group: { equals: "mantrayouth" } }
+						{ location: { venue: { contains: "Necessary Noise Festival" } } }
+					]
+				}
+			) {
 				...Schedule
 			}
 			recap: concerts(where: { group: { equals: "recap" } }) {
