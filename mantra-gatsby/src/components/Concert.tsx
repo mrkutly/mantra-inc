@@ -25,15 +25,21 @@ function mapProgram(program) {
 
 interface ConcertProps {
 	concert: ConcertType
+	groupName?: string
 }
 
-const Concert = ({ concert }: ConcertProps) => {
+const Concert = ({ concert, groupName }: ConcertProps) => {
 	const { dateFrom, dateTo, location, program } = concert
 	const formattedDateFrom = new Date(dateFrom).toLocaleDateString('en-US', { day: 'numeric', month: 'short' })
 	const formattedDateTo = new Date(dateTo).toLocaleDateString('en-US', { day: 'numeric', month: 'short' })
 	const formattedDate = formattedDateTo === formattedDateFrom ? formattedDateFrom : `${formattedDateFrom} - ${formattedDateTo}`
 	return (
 		<ConcertStyles>
+			{groupName && (
+				<h2>
+					<span className="key">Group:</span> {groupName}
+				</h2>
+			)}
 			<h2>
 				<span className="key">Date:</span> {formattedDate}
 			</h2>

@@ -12,6 +12,8 @@ import { GroupButtons } from "./GroupButtons"
 
 export const SCHEDULE_FRAGMENT = graphql`
 	fragment Schedule on API_Concert {
+		id
+		group
 		dateFrom
 		dateTo
 		location {
@@ -56,6 +58,12 @@ interface CalendarResult {
 		mantraYouth: IConcert[]
 		recap: IConcert[]
 	}
+}
+
+const groupNames: Record<NonNullable<IConcert["group"]>, string> = {
+	mantra: "Mantra Percussion",
+	recap: "Recap",
+	mantrayouth: "Mantra Youth Percussion",
 }
 
 const descending = (a: string, b: string) => (a > b ? -1 : 1)
@@ -107,12 +115,16 @@ const Calendar = ({ title = "Schedule", fixedGroup, children }: CalendarProps) =
 
 				<div className="grid">
 					<CalendarYears active={year} setYear={setYear} options={yearsDesc} />
-					<div className="shows">
+					<div className="shows" key={year}>
 						{grouped[year]
 							? sortConcerts(grouped[year])
 									.reverse()
 									.map((show) => (
-										<Concert concert={show} key={JSON.stringify(show)} />
+										<Concert
+											key={show.id}
+											concert={show}
+											groupName={fixedGroup && show.group ? groupNames[show.group] : undefined}
+										/>
 									))
 							: "Nothing on the books for this year yet. Come back later."}
 					</div>
