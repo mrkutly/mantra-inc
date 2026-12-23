@@ -49,6 +49,13 @@ module.exports = {
 				isHash: false,
 			},
 			{
+				id: 9,
+				display: `education`,
+				href: `/education`,
+				partial: false,
+				isHash: false,
+			},
+			{
 				id: 7,
 				display: `contact`,
 				href: `/contact`,

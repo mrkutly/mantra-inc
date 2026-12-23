@@ -53,9 +53,16 @@ interface CalendarResult {
 
 const descending = (a: string, b: string) => (a > b ? -1 : 1)
 
-const Calendar = () => {
+interface CalendarProps {
+	title?: string
+	fixedGroup?: Group
+	children?: React.ReactNode
+}
+
+const Calendar = ({ title = "Schedule", fixedGroup, children }: CalendarProps) => {
 	const { api } = useStaticQuery<CalendarResult>(CALENDAR_QUERY)
-	const [group, setGroup] = useState<Group>("mantra")
+	const [selectedGroup, setGroup] = useState<Group>("mantra")
+	const group = fixedGroup ?? selectedGroup
 	const grouped = useMemo(() => {
 		const groupedByYear = groupBy((x: IConcert) =>
 			String(new Date(x.dateFrom).getFullYear())
@@ -71,10 +78,6 @@ const Calendar = () => {
 	const latestYear = yearsDesc[0] ?? thisYear
 	const [year, setYear] = useState(latestYear)
 
-	const handleGroupSelection = (group: Group) => {
-		setGroup(group)
-	}
-
 	useEffect(() => {
 		setYear(latestYear)
 	}, [group])
@@ -83,18 +86,17 @@ const Calendar = () => {
 		<SectionStyles id="schedule">
 			<FullScreenCard>
 				<SectionHeading>
-					<h1>Schedule</h1>
+					<h1>{title}</h1>
 				</SectionHeading>
 
-				<GroupButtons
-					groups={[
-						{ key: "mantra" },
-						{ key: "mantraYouth", text: "mantra youth" },
-						{ key: "recap" },
-					]}
-					onSelectGroup={handleGroupSelection}
-					activeGroup={group}
-				/>
+				{children}
+				{!fixedGroup && (
+					<GroupButtons
+						groups={[{ key: "mantra" }, { key: "recap" }]}
+						onSelectGroup={setGroup}
+						activeGroup={group}
+					/>
+				)}
 
 				<div className="grid">
 					<CalendarYears active={year} setYear={setYear} options={yearsDesc} />

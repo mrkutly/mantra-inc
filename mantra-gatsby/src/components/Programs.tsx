@@ -47,22 +47,6 @@ const Programs = () => {
 					</div>
 
 					<div className="program">
-						<SectionLink to="/programs/mantrayouth">
-							Mantra Youth Percussion
-							<WhiteImageContainer>
-								<div className="centered">
-									<Image
-										alt="mantra youth logo"
-										layout="fixed"
-										width={260}
-										src="../images/mantra-youth-logo.png"
-									/>
-								</div>
-							</WhiteImageContainer>
-						</SectionLink>
-					</div>
-
-					<div className="program">
 						<SectionLink to="/programs/nnf">
 							Necessary Noise Festival
 							<WhiteImageContainer>
